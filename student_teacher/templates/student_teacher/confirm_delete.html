@@ -1,0 +1,11 @@
+{% extends 'student_teacher/base.html' %}
+{% block title %}Delete {{ kind }}{% endblock %}
+{% block content %}
+<div class="eyebrow">RECORDS / DELETE {{ kind|upper }}</div>
+<div class="mb-4"><h1 class="page-title mb-2">Delete {{ kind }}?</h1><p class="text-secondary mb-0">Review the record before confirming.</p></div>
+<section class="content-card confirm-card">
+  <div class="confirm-icon">!</div><h2 class="h5">Are you sure you want to delete this {{ kind }}?</h2>
+  <p class="text-secondary">{{ object }}{% if object.email %}<br>{{ object.email }}{% endif %}</p>
+  <form method="post">{% csrf_token %}<button type="submit" class="btn btn-danger">Delete {{ kind }}</button><a href="{% url cancel_url %}" class="btn btn-light ms-2">Cancel</a></form>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102819">
+  <title>{% block title %}Campus Desk{% endblock %} | Campus Desk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{% static 'student_teacher/styles.css' %}?v=4" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="navbar navbar-expand-lg navbar-dark app-nav">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="{% url 'dashboard' %}"><span class="brand-mark">DAB</span> D.A.B STUDENT & TEACHER MANAGEMENT</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %} href="{% url 'dashboard' %}">Dashboard</a>
+          <a class="nav-link {% if request.resolver_match.url_name == 'student_list' or request.resolver_match.url_name == 'student_create' or request.resolver_match.url_name == 'student_update' or request.resolver_match.url_name == 'student_delete' %}active{% endif %}" {% if request.resolver_match.url_name == 'student_list' or request.resolver_match.url_name == 'student_create' or request.resolver_match.url_name == 'student_update' or request.resolver_match.url_name == 'student_delete' %}aria-current="page"{% endif %} href="{% url 'student_list' %}">Students</a>
+          <a class="nav-link {% if request.resolver_match.url_name == 'teacher_list' or request.resolver_match.url_name == 'teacher_create' or request.resolver_match.url_name == 'teacher_update' or request.resolver_match.url_name == 'teacher_delete' %}active{% endif %}" {% if request.resolver_match.url_name == 'teacher_list' or request.resolver_match.url_name == 'teacher_create' or request.resolver_match.url_name == 'teacher_update' or request.resolver_match.url_name == 'teacher_delete' %}aria-current="page"{% endif %} href="{% url 'teacher_list' %}">Teachers</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main id="main-content" class="container page-shell py-4 py-lg-5">
+    {% block content %}{% endblock %}
+  </main>
+<footer class="app-footer py-4 mt-auto">
+    <div class="container d-flex justify-content-center text-center">
+        <span class="text-muted">
+            DAVE ALLEN BALBERAN © 2026 All Rights Reserved
+        </span>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
