@@ -102,7 +102,9 @@ else:
             "HOST": os.environ.get("POSTGRES_HOST", "127.0.0.1"),
             "PORT": os.environ.get("POSTGRES_PORT", "5432"),
             "OPTIONS": {
-                "sslmode": "require" if os.environ.get("RENDER") else "prefer",
+                # Local PostgreSQL commonly runs without SSL. Set POSTGRES_SSLMODE
+                # explicitly when a remote PostgreSQL server requires it.
+                "sslmode": os.environ.get("POSTGRES_SSLMODE", "prefer"),
             },
         }
     }
