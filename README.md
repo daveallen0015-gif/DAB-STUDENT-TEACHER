@@ -17,8 +17,9 @@ student_teacher_management/ Django project configuration and root URLs
 student/                Student models, forms, views, URLs, admin, migrations, tests, templates
 teacher/                Teacher models, forms, views, URLs, admin, migrations, templates
 student_teacher_management/views.py  Shared dashboard view
+student/templates/student/ Shared dashboard and student pages
+teacher/templates/teacher/ Teacher pages
 static/styles.css       Shared responsive application styles
-templates/dashboard.html Shared dashboard page
 .venv/                  Isolated Python packages for this project (created locally)
 .env                    Local PostgreSQL and Django settings (not committed)
 .env.example            Safe template for local settings
@@ -51,7 +52,7 @@ The local `.env` file is already in the project. Update `POSTGRES_DB` to the dat
 notepad .env
 ```
 
-Settings read those values and use PostgreSQL as the database backend. No SQLite fallback is configured. `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, and `DJANGO_ALLOWED_HOSTS` can also be set through environment variables for deployments.
+Settings read those values and use PostgreSQL as the database backend. On Render, either set `DATABASE_URL` to the PostgreSQL connection URL or provide the individual `POSTGRES_*` values. No SQLite fallback is configured. `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, and `DJANGO_ALLOWED_HOSTS` can also be set through environment variables for deployments.
 
 ## Migrate and run
 
