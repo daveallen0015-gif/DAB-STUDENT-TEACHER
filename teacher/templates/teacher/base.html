@@ -7,13 +7,15 @@
   <meta name="theme-color" content="#102819">
   <title>{% block title %}Campus Desk{% endblock %} | Campus Desk</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="{% static 'styles.css' %}?v=5" rel="stylesheet">
+  <link href="{% static 'styles.css' %}?v=6" rel="stylesheet">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="navbar navbar-expand-lg navbar-dark app-nav">
     <div class="container">
-      <a class="navbar-brand fw-semibold" href="{% url 'dashboard' %}"><span class="brand-mark">D</span> Student & Teacher Management</a>
+      <a class="navbar-brand" href="{% url 'dashboard' %}" aria-label="Campus Desk dashboard">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-copy"><span class="brand-title">Campus Desk</span><span class="brand-caption">Student & Teacher Records</span></span>
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse" id="mainNav">
         <div class="navbar-nav ms-auto">
