@@ -14,10 +14,11 @@ A Django and PostgreSQL CRUD application based on the supplied Module 8 slides a
 ```text
 student_teacher_management/ Django project configuration and root URLs
   settings.py           PostgreSQL configuration loaded from the root .env file
-student_teacher/        Student and Teacher models, forms, views, URLs, admin, tests
-student_teacher/migrations/     PostgreSQL schema migrations
-student_teacher/templates/student_teacher/  Shared layout and CRUD pages
-student_teacher/static/student_teacher/     Application styles
+student/                Student models, forms, views, URLs, admin, migrations, tests, templates
+teacher/                Teacher models, forms, views, URLs, admin, migrations, templates
+student_teacher_management/views.py  Shared dashboard view
+static/styles.css       Shared responsive application styles
+templates/dashboard.html Shared dashboard page
 .venv/                  Isolated Python packages for this project (created locally)
 .env                    Local PostgreSQL and Django settings (not committed)
 .env.example            Safe template for local settings
@@ -44,7 +45,7 @@ python -m pip install --target ".venv\Lib\site-packages" pip -r requirements.txt
 \.venv\Scripts\Activate.ps1
 ```
 
-The local `.env` file is already in the project. Update `POSTGRES_DB` to the database name you create, and enter the password for the `postgres` role. The project loads `.env` automatically; it is excluded from version control. If you need to recreate the local settings file, copy `.env.example` first.
+The local `.env` file is already in the project. Update `POSTGRES_DB` to the database name you create, and enter the password for the `postgres` role. The project loads `.env` automatically; it is excluded from version control. The student and teacher apps retain the existing `records_student` and `records_teacher` PostgreSQL table names, so existing data stays in place during the app split. If you need to recreate the local settings file, copy `.env.example` first.
 
 ```powershell
 notepad .env
@@ -76,5 +77,5 @@ Open `http://127.0.0.1:8000/`. The admin site is at `/admin/`; create an admin l
 Run the included application tests after configuring a working PostgreSQL connection:
 
 ```powershell
-python manage.py test records
+python manage.py test student
 ```

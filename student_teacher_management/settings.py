@@ -17,7 +17,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "student_teacher.apps.StudentTeacherConfig",
+    "student.apps.StudentConfig",
+    "teacher.apps.TeacherConfig",
 ]
 
 MIDDLEWARE = [
@@ -39,7 +40,7 @@ else:
 ROOT_URLCONF = "student_teacher_management.urls"
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",
-    "DIRS": [],
+    "DIRS": [BASE_DIR / "templates"],
     "APP_DIRS": True,
     "OPTIONS": {"context_processors": [
         "django.template.context_processors.request",
